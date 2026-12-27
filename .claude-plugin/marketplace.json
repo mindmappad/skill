@@ -1,0 +1,11 @@
+{
+  "name": "mindmappad",
+  "owner": { "name": "mindmappad" },
+  "plugins": [
+    {
+      "name": "mindmappad",
+      "source": "./",
+      "description": "Turn a conversation or document into a mind map link that opens in a free, no-login browser editor."
+    }
+  ]
+}
