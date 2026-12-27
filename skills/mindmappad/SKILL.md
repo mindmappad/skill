@@ -5,7 +5,7 @@ description: Turn the current conversation, a document, or any topic into a mind
 
 # Mind map link
 
-Build a mind map from what the user asked about and hand back one link. The link opens an editable copy at https://mindmappad.github.io/ — nothing is uploaded; the map is encoded in the part of the link after `#`.
+Build a mind map from what the user asked about and hand back one link. The link opens an editable copy at https://mindmappad.com/ — nothing is uploaded; the map is encoded in the part of the link after `#`.
 
 ## Steps
 

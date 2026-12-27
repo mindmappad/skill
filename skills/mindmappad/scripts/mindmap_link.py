@@ -6,7 +6,7 @@ import re
 import sys
 import zlib
 
-SITE = 'https://mindmappad.github.io/'
+SITE = 'https://mindmappad.com/'
 LANGS = ['ko', 'en', 'es', 'pt', 'ja', 'zh', 'fr', 'de', 'id', 'vi']
 MARKER = re.compile(r'^(?:[-*+]|\d+[.)])\s+')
 HEADING = re.compile(r'^(#{1,6})\s+(.*)$')

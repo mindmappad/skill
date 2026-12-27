@@ -3,7 +3,7 @@
   "description": "Turn a conversation or document into a mind map link that opens in a free, no-login browser editor.",
   "version": "1.0.0",
   "author": { "name": "mindmappad" },
-  "homepage": "https://mindmappad.github.io/",
+  "homepage": "https://mindmappad.com/",
   "repository": "https://github.com/mindmappad/skill",
   "license": "MIT"
 }

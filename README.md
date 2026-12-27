@@ -2,7 +2,7 @@
 
 Ask your AI agent to "draw a mind map of what we discussed" and get back a link that opens an editable mind map.
 
-- The link opens in [mindmappad](https://mindmappad.github.io/), a free browser editor with no login.
+- The link opens in [mindmappad](https://mindmappad.com/), a free browser editor with no login.
 - Nothing is uploaded. The whole map is encoded after the `#` in the link.
 - The opened map is saved as a copy in your own browser, so you can edit it freely.
 
