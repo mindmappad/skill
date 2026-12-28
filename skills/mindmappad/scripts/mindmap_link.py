@@ -2,8 +2,10 @@
 import argparse
 import base64
 import json
+import os
 import re
 import sys
+import webbrowser
 import zlib
 
 SITE = 'https://mindmappad.com/'
@@ -55,11 +57,25 @@ def make_link(tree, title, lang):
     return f'{SITE}{lang}/#c' + base64.urlsafe_b64encode(packed).decode('ascii').rstrip('=')
 
 
+def can_open():
+    if os.environ.get('SSH_CONNECTION') or os.environ.get('CI'):
+        return False
+    return sys.platform in ('darwin', 'win32') or bool(os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY'))
+
+
+def open_link(link):
+    try:
+        return can_open() and webbrowser.open(link)
+    except webbrowser.Error:
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description='Turn an indented outline into a mind map link.')
     parser.add_argument('file', nargs='?', help='outline file (default: stdin)')
     parser.add_argument('--title', help='map title (default: the root topic)')
     parser.add_argument('--lang', default='en', choices=LANGS, help='editor language (default: en)')
+    parser.add_argument('--no-open', action='store_true', help='only print the link; do not open it in the default browser')
     args = parser.parse_args()
 
     text = open(args.file, encoding='utf-8').read() if args.file else sys.stdin.read()
@@ -76,6 +92,8 @@ def main():
     if len(link) > LONG_LINK:
         print(f'warning: the link is {len(link)} characters long; some chat apps cut long links, so consider fewer or shorter nodes', file=sys.stderr)
     print(link)
+    if not args.no_open:
+        print('opened in the default browser' if open_link(link) else 'not opened: no desktop browser here, so share the link instead', file=sys.stderr)
 
 
 if __name__ == '__main__':

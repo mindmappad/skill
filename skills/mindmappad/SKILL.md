@@ -1,11 +1,11 @@
 ---
 name: mindmappad
-description: Turn the current conversation, a document, or any topic into a mind map and return a link that opens it in a free browser editor (no login, no upload — the whole map lives inside the link). Use when the user asks to "draw a mind map", "mind map this", "summarize this as a mind map", "turn this into a mind map", or wants a visual outline of what was discussed.
+description: Turn the current conversation, a document, or any topic into a mind map, open it in the user's default browser, and return the link to a free browser editor (no login, no upload — the whole map lives inside the link). Use when the user asks to "draw a mind map", "mind map this", "summarize this as a mind map", "turn this into a mind map", or wants a visual outline of what was discussed.
 ---
 
 # Mind map link
 
-Build a mind map from what the user asked about and hand back one link. The link opens an editable copy at https://mindmappad.com/ — nothing is uploaded; the map is encoded in the part of the link after `#`.
+Build a mind map from what the user asked about, open it in the user's default browser, and hand back one link. The link opens an editable copy at https://mindmappad.com/ — nothing is uploaded; the map is encoded in the part of the link after `#`.
 
 ## Steps
 
@@ -31,8 +31,10 @@ Build a mind map from what the user asked about and hand back one link. The link
 
    - `--lang` picks the editor language: `ko en es pt ja zh fr de id vi`. Match the user's language; use `en` when it is not in the list.
    - `--title "..."` sets the map title (default: the root line). It is required when the outline has more than one top-level line; it then becomes the root.
+   - The script prints the link and opens it in the default browser of the machine it runs on. On a machine without a desktop (SSH, CI, a sandbox) it only prints the link. Pass `--no-open` if the user asked for the link only.
+   - The second output line (stderr) says whether the browser was opened.
    - The script needs only Python 3 and its standard library.
-4. **Reply** with the link on its own line and a one-line description of what the map covers. Do not paste the outline again unless asked.
+4. **Reply** with the link on its own line and a one-line description of what the map covers. Say that the map was opened in the browser only when the script reported `opened in the default browser`. Do not paste the outline again unless asked.
 
 ## Rules
 
