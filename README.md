@@ -3,7 +3,8 @@
 Ask your AI agent to "draw a mind map of what we discussed" and an editable mind map opens in your browser, with a link you can share.
 
 - The link opens in [mindmappad](https://mindmappad.com/), a free browser editor with no login.
-- Nothing is uploaded. The whole map is encoded after the `#` in the link.
+- The link is short (about 58 characters) whatever the size of the map. The map is encrypted on your machine before it is stored, and the key stays after the `#` in the link, which browsers never send to a server. The map title is stored unencrypted so that chat apps can show it in the link preview.
+- Pass `--long` to store nothing: the whole map is then encoded after the `#` in a long link.
 - The opened map is saved as a copy in your own browser, so you can edit it freely.
 
 ## Install
@@ -51,14 +52,16 @@ EOF
 ```
 
 - Show levels with indentation (two spaces) or Markdown headings and lists (`#`, `-`).
-- `--lang`: editor language (`en ko es pt ja zh fr de id vi`, default `en`)
+- `--lang`: editor language of a long link (`en ko es pt ja zh fr de id vi`, default `en`). A short link opens in the language of the browser.
+- `--long`: store nothing on the server and put the whole map in the link.
 - `--title`: map title. If the outline has several top-level lines, this becomes the central topic.
 - `--no-open`: only print the link. By default the link also opens in your default browser (skipped over SSH, in CI, and on machines without a desktop).
 
 ## Good to know
 
 - Anyone with the link can read the map. Keep passwords and personal data out of it.
-- Large maps make long links, which some messengers cut off. Around 60 nodes is a safe size.
+- A short link is deleted after it has not been opened for one year.
+- When the short link cannot be made (offline, or the server is busy), the script prints the long link instead. Large maps make long links, which some messengers cut off.
 
 ## License
 
