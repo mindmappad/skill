@@ -4,6 +4,7 @@ import base64
 import json
 import os
 import re
+import ssl
 import sys
 import urllib.parse
 import urllib.request
@@ -165,7 +166,9 @@ def short_link(packed, title):
     secret = os.urandom(16)
     body = urllib.parse.urlencode({'d': 'k' + encode(seal(secret, b'c' + packed)), 't': title}).encode('ascii')
     request = urllib.request.Request(SITE + 'api/s', data=body, headers={'Origin': SITE.rstrip('/'), 'User-Agent': 'mindmappad-skill'})
-    with urllib.request.urlopen(request, timeout=UPLOAD_TIMEOUT) as response:
+    context = ssl.create_default_context()
+    context.verify_flags &= ~ssl.VERIFY_X509_STRICT
+    with urllib.request.urlopen(request, timeout=UPLOAD_TIMEOUT, context=context) as response:
         return f"{SITE}s/{json.load(response)['id']}#{encode(secret)}"
 
 
