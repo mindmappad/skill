@@ -15,6 +15,7 @@ Build a mind map from what the user asked about, open it in the user's default b
    - 3–7 main branches, 2–5 items under each, at most 4 levels deep.
    - Each node is a short phrase, not a sentence. Aim for 60 nodes or fewer so the map stays readable.
    - Write nodes in the language the user is speaking.
+   - To show an image on a node, start the line with `![](https://image-address)`; the text after it is optional. To make a node a link, write it as `[text](https://address)`. Both can be combined: `![](https://image) [text](https://address)`. Use only addresses you actually found; never invent one.
 3. **Make the link.** Pipe the outline to the script that sits next to this file:
 
    ```bash
@@ -31,6 +32,7 @@ Build a mind map from what the user asked about, open it in the user's default b
 
    - `--lang` picks the editor language: `ko en es pt ja zh fr de id vi`. Match the user's language; use `en` when it is not in the list.
    - `--title "..."` sets the map title (default: the root line). It is required when the outline has more than one top-level line; it then becomes the root.
+   - The map opens in the radial layout.
    - The script prints the link and opens it in the default browser of the machine it runs on. On a machine without a desktop (SSH, CI, a sandbox) it only prints the link. Pass `--no-open` if the user asked for the link only.
    - The second output line (stderr) says whether the browser was opened.
    - The script stores the encrypted map on mindmappad.com and prints a short link. If that fails it prints a long link that holds the whole map; both open the same map. Pass `--long` when the user wants nothing stored on a server.

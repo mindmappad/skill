@@ -52,6 +52,8 @@ EOF
 ```
 
 - Show levels with indentation (two spaces) or Markdown headings and lists (`#`, `-`).
+- Add an image with `![](https://…)` in front of a node and a link with `[text](https://…)`. A node can be an image alone.
+- The map opens in the radial layout; switch the layout in the editor at any time.
 - `--lang`: editor language of a long link (`en ko es pt ja zh fr de id vi`, default `en`). A short link opens in the language of the browser.
 - `--long`: store nothing on the server and put the whole map in the link.
 - `--title`: map title. If the outline has several top-level lines, this becomes the central topic.

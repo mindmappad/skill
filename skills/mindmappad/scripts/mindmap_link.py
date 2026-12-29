@@ -14,6 +14,9 @@ SITE = 'https://mindmappad.com/'
 LANGS = ['ko', 'en', 'es', 'pt', 'ja', 'zh', 'fr', 'de', 'id', 'vi']
 MARKER = re.compile(r'^(?:[-*+]|\d+[.)])\s+')
 HEADING = re.compile(r'^(#{1,6})\s+(.*)$')
+PICTURE = re.compile(r'^!\[[^\]]*\]\((https?://\S+)\)\s*(.*)$')
+LINKED = re.compile(r'^\[(.+)\]\((https?://\S+)\)$')
+RADIAL = 5
 LONG_LINK = 6000
 UPLOAD_TIMEOUT = 10
 GCM_REDUCTION = 0xe1 << 120
@@ -42,7 +45,7 @@ def build_tree(rows):
     roots = []
     stack = []
     for indent, label in rows:
-        node = [label]
+        node = make_node(label)
         while stack and stack[-1][0] >= indent:
             stack.pop()
         (stack[-1][1] if stack else roots).append(node)
@@ -50,12 +53,23 @@ def build_tree(rows):
     return roots
 
 
+def make_node(label):
+    attrs = {}
+    picture = PICTURE.match(label)
+    if picture:
+        attrs['m'], label = picture.group(1), picture.group(2)
+    linked = LINKED.match(label)
+    if linked:
+        label, attrs['l'] = linked.group(1), linked.group(2)
+    return [label, attrs] if attrs else [label]
+
+
 def compact(node):
-    return node[0] if len(node) == 1 else [node[0], *map(compact, node[1:])]
+    return node[0] if len(node) == 1 else [node[0], *(part if isinstance(part, dict) else compact(part) for part in node[1:])]
 
 
 def pack(tree, title):
-    snapshot = json.dumps([1, 1, tree, 0, title], ensure_ascii=False, separators=(',', ':'))
+    snapshot = json.dumps([1, 1, tree, RADIAL, title], ensure_ascii=False, separators=(',', ':'))
     deflater = zlib.compressobj(9, zlib.DEFLATED, -15)
     return deflater.compress(snapshot.encode('utf-8')) + deflater.flush()
 
