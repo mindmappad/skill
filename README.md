@@ -62,7 +62,7 @@ EOF
 ## Good to know
 
 - Anyone with the link can read the map. Keep passwords and personal data out of it.
-- A short link is deleted after it has not been opened for one year.
+- A short link that is never opened is deleted after 30 days; once opened, it is kept until it has not been opened for one year.
 - When the short link cannot be made (offline, or the server is busy), the script prints the long link instead. Large maps make long links, which some messengers cut off.
 
 ## License
